@@ -416,7 +416,48 @@ h1 {
 .hub-note {
   margin: 0;
   color: #e7dcff;
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+
+.hub-note-float {
+  display: inline-block;
+  font-weight: 800;
+  animation: hubNoteFloat 3.2s ease-in-out infinite;
+}
+
+.hub-note-text {
+  background: linear-gradient(90deg, #05bdfa, #ff00aa, #a200ff, #05bdfa);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: hubNoteFlow 6s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 0, 170, 0.45));
+}
+
+@keyframes hubNoteFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes hubNoteFlow {
+  from { background-position: 0% 0; }
+  to { background-position: 300% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-note-float, .hub-note-text { animation: none; }
+}
+
+.hub-credit {
+  margin: 14px auto 0;
+  max-width: 640px;
+  color: #ff00aa;
+  text-shadow: 0 0 8px rgba(255, 0, 170, 0.45);
   font-size: 0.95rem;
+  font-weight: 700;
   line-height: 1.9;
 }
 
@@ -1221,7 +1262,8 @@ h1 {
     </header>
 
     <section class="hub-head">
-      <p class="hub-note">気になる星に触れてみて✨</p>
+      <p class="hub-note"><span class="hub-note-float">✨⭐️<span class="hub-note-text">気になる星に触れて見て</span>⭐️✨( 👁️ _ 👁️ )✨⭐️</span></p>
+      <p class="hub-credit">使用している天体画像は、すべて管理人（にーとの輝星）の手描きです。<br>CLIP STUDIO PAINT（Ver.1.13.2）を使用して制作しています。</p>
     </section>
 
     <div class="glossary-top duo">
