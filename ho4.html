@@ -87,7 +87,7 @@ img {
 }
 
 #mycelium,
-#spore-canvas,
+#particle-canvas,
 #stars {
   position: fixed;
   inset: 0;
@@ -106,7 +106,7 @@ img {
   animation: myceliumGlow 9s ease-in-out infinite alternate;
 }
 
-#spore-canvas {
+#particle-canvas {
   z-index: 1;
 }
 
@@ -1193,7 +1193,7 @@ h1 {
 <div id="background-image" aria-hidden="true"></div>
 <div id="mycelium" aria-hidden="true"></div>
 <div id="stars" aria-hidden="true"></div>
-<canvas id="spore-canvas" aria-hidden="true"></canvas>
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
 
 <main>
   <section class="big-frame">
@@ -1562,7 +1562,7 @@ document.addEventListener("dragstart", (e) => {
 })();
 
 (() => {
-  const canvas = document.getElementById("spore-canvas");
+  const canvas = document.getElementById("particle-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
@@ -1575,7 +1575,7 @@ document.addEventListener("dragstart", (e) => {
 
   let width = 0;
   let height = 0;
-  let spores = [];
+  let particles = [];
   let mouseX = 0;
   let mouseY = 0;
   let animationId = null;
@@ -1624,7 +1624,7 @@ document.addEventListener("dragstart", (e) => {
     return (STAR[color] = c);
   }
 
-  function drawSpore(ctx, sp, x, y, advance) {
+  function drawParticle(ctx, sp, x, y, advance) {
     if (advance) sp.tw += sp.twSpeed * STEP;
     const flash = Math.pow(0.5 + 0.5 * Math.sin(sp.tw), 3);
     const a = Math.min(1, sp.alpha + 0.25) * (0.3 + 0.7 * flash);
@@ -1648,7 +1648,7 @@ document.addEventListener("dragstart", (e) => {
     }
   }
 
-  function createSpore(randomY = false) {
+  function createParticle(randomY = false) {
     return {
       x: Math.random() * width,
       y: randomY ? Math.random() * height : height + 10,
@@ -1664,7 +1664,7 @@ document.addEventListener("dragstart", (e) => {
     };
   }
 
-  function resetSpore(sp) {
+  function resetParticle(sp) {
     sp.x = Math.random() * width;
     sp.y = height + 10;
     sp.size = Math.random() * 2.1 + 0.5;
@@ -1681,8 +1681,8 @@ document.addEventListener("dragstart", (e) => {
   function render(advance) {
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "lighter";
-    for (const spore of spores) {
-      drawSpore(ctx, spore, spore.x + mouseX * 0.012, spore.y + mouseY * 0.012, advance);
+    for (const particle of particles) {
+      drawParticle(ctx, particle, particle.x + mouseX * 0.012, particle.y + mouseY * 0.012, advance);
     }
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
@@ -1700,10 +1700,10 @@ document.addEventListener("dragstart", (e) => {
     canvas.style.height = height + "px";
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    if (!spores.length || width !== prevWidth) {
+    if (!particles.length || width !== prevWidth) {
       const count = Math.min(130, Math.max(60, Math.floor((width * height) / 8500)));
       const total = IS_TOUCH ? Math.ceil(count * 0.6) : count;
-      spores = Array.from({ length: total }, () => createSpore(true));
+      particles = Array.from({ length: total }, () => createParticle(true));
     }
 
     if (reduceMotion) render(false);
@@ -1715,14 +1715,14 @@ document.addEventListener("dragstart", (e) => {
     if (!IS_TOUCH) STEP = Math.min(3, Math.max(1, (now - lastFrame) / 16.667));
     lastFrame = now || 0;
 
-    for (const spore of spores) {
-      spore.phase += 0.015 * STEP;
-      spore.x += (spore.drift + Math.sin(spore.phase) * 0.12) * STEP;
-      spore.y -= spore.speed * STEP;
+    for (const particle of particles) {
+      particle.phase += 0.015 * STEP;
+      particle.x += (particle.drift + Math.sin(particle.phase) * 0.12) * STEP;
+      particle.y -= particle.speed * STEP;
 
-      if (spore.y < -10) resetSpore(spore);
-      if (spore.x < -10) spore.x = width + 10;
-      if (spore.x > width + 10) spore.x = -10;
+      if (particle.y < -10) resetParticle(particle);
+      if (particle.x < -10) particle.x = width + 10;
+      if (particle.x > width + 10) particle.x = -10;
     }
 
     render(true);

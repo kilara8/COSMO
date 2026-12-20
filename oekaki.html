@@ -173,7 +173,7 @@
       }
     }
 
-    #spores {
+    #particles {
       position: fixed;
       inset: 0;
       z-index: 1;
@@ -181,20 +181,20 @@
       pointer-events: none;
     }
 
-    .spore {
+    .particle {
       position: absolute;
       bottom: -15px;
       width: var(--size);
       height: var(--size);
       border-radius: 50%;
-      background: var(--spore-color);
-      box-shadow: 0 0 9px var(--spore-color);
+      background: var(--particle-color);
+      box-shadow: 0 0 9px var(--particle-color);
       opacity: 0;
-      animation: spore-rise var(--duration) linear infinite;
+      animation: particle-rise var(--duration) linear infinite;
       animation-delay: var(--delay);
     }
 
-    @keyframes spore-rise {
+    @keyframes particle-rise {
       0% {
         transform: translate3d(0, 0, 0) scale(0.6);
         opacity: 0;
@@ -957,7 +957,7 @@
 }
 
     #stars,
-    #spore-canvas {
+    #particle-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -993,10 +993,10 @@
   <div id="background-image"></div>
   <div id="background-wrap">
     <div class="ambient" aria-hidden="true"></div>
-    <div id="spores" aria-hidden="true"></div>
+    <div id="particles" aria-hidden="true"></div>
   </div>
   <div id="stars" aria-hidden="true"></div>
-  <canvas id="spore-canvas" aria-hidden="true"></canvas>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <main class="page">
     <section class="big-frame" aria-label="メインコンテンツ">
@@ -1034,7 +1034,7 @@
 
     <footer>
       <p class="footer-note">
-        made of tiny spores &amp; STRANGE MATTARI THINGS ✧
+        made of tiny particles &amp; STRANGE MATTARI THINGS ✧
       </p>
     </footer>
     </section>
@@ -1112,7 +1112,7 @@
       { thumbnail: "1_art2/null.webp", image: "1_art/null.webp", title: "ぬる坊" },
     ];
 
-    const sporeColors = [
+    const particleColors = [
       "#ff00aa",
       "#05bdfa",
       "#a200ff",
@@ -1120,50 +1120,50 @@
     ];
 
     const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-    const SPORE_COUNT = isTouchDevice ? 20 : 42;
+    const PARTICLE_COUNT = isTouchDevice ? 20 : 42;
     const STAR_COUNT = isTouchDevice ? 45 : 100;
 
-    const sporesContainer = document.getElementById("spores");
+    const particlesContainer = document.getElementById("particles");
 
-    for (let i = 0; i < SPORE_COUNT; i++) {
-      const spore = document.createElement("span");
-      spore.className = "spore";
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const particle = document.createElement("span");
+      particle.className = "particle";
 
-      spore.style.left = Math.random() * 100 + "%";
+      particle.style.left = Math.random() * 100 + "%";
 
-      spore.style.setProperty(
+      particle.style.setProperty(
         "--size",
         (2 + Math.random() * 4) + "px"
       );
 
-      spore.style.setProperty(
+      particle.style.setProperty(
         "--duration",
         (12 + Math.random() * 22) + "s"
       );
 
-      spore.style.setProperty(
+      particle.style.setProperty(
         "--delay",
         (-Math.random() * 30) + "s"
       );
 
-      spore.style.setProperty(
+      particle.style.setProperty(
         "--drift",
         (Math.random() * 150 - 75) + "px"
       );
 
-      spore.style.setProperty(
+      particle.style.setProperty(
         "--opacity",
         (0.25 + Math.random() * 0.55).toFixed(2)
       );
 
-      spore.style.setProperty(
-        "--spore-color",
-        sporeColors[
-          Math.floor(Math.random() * sporeColors.length)
+      particle.style.setProperty(
+        "--particle-color",
+        particleColors[
+          Math.floor(Math.random() * particleColors.length)
         ]
       );
 
-      sporesContainer.appendChild(spore);
+      particlesContainer.appendChild(particle);
     }
 
     const bgWrap = document.getElementById("background-wrap");
@@ -1561,7 +1561,7 @@
       artCaption.textContent = art.title;
 
       artNumber.textContent =
-        "SPORE " +
+        "PARTICLE " +
         String(index + 1).padStart(2, "0") +
         " / " +
         String(artworks.length).padStart(2, "0");
@@ -1701,7 +1701,7 @@
   </script>
   <script>
 (() => {
-  const canvas = document.getElementById("spore-canvas");
+  const canvas = document.getElementById("particle-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
@@ -1714,7 +1714,7 @@
 
   let width = 0;
   let height = 0;
-  let spores = [];
+  let particles = [];
   let mouseX = 0;
   let mouseY = 0;
   let animationId = null;
@@ -1763,7 +1763,7 @@
     return (STAR[color] = c);
   }
 
-  function drawSpore(ctx, sp, x, y, advance) {
+  function drawParticle(ctx, sp, x, y, advance) {
     if (advance) sp.tw += sp.twSpeed * STEP;
     const flash = Math.pow(0.5 + 0.5 * Math.sin(sp.tw), 3);
     const a = Math.min(1, sp.alpha + 0.25) * (0.3 + 0.7 * flash);
@@ -1787,7 +1787,7 @@
     }
   }
 
-  function createSpore(randomY = false) {
+  function createParticle(randomY = false) {
     return {
       x: Math.random() * width,
       y: randomY ? Math.random() * height : height + 10,
@@ -1803,7 +1803,7 @@
     };
   }
 
-  function resetSpore(sp) {
+  function resetParticle(sp) {
     sp.x = Math.random() * width;
     sp.y = height + 10;
     sp.size = Math.random() * 2.1 + 0.5;
@@ -1820,8 +1820,8 @@
   function render(advance) {
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "lighter";
-    for (const spore of spores) {
-      drawSpore(ctx, spore, spore.x + mouseX * 0.012, spore.y + mouseY * 0.012, advance);
+    for (const particle of particles) {
+      drawParticle(ctx, particle, particle.x + mouseX * 0.012, particle.y + mouseY * 0.012, advance);
     }
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
@@ -1839,10 +1839,10 @@
     canvas.style.height = height + "px";
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    if (!spores.length || width !== prevWidth) {
+    if (!particles.length || width !== prevWidth) {
       const count = Math.min(130, Math.max(60, Math.floor((width * height) / 8500)));
       const total = IS_TOUCH ? Math.ceil(count * 0.6) : count;
-      spores = Array.from({ length: total }, () => createSpore(true));
+      particles = Array.from({ length: total }, () => createParticle(true));
     }
 
     if (reduceMotion) render(false);
@@ -1854,14 +1854,14 @@
     if (!IS_TOUCH) STEP = Math.min(3, Math.max(1, (now - lastFrame) / 16.667));
     lastFrame = now || 0;
 
-    for (const spore of spores) {
-      spore.phase += 0.015 * STEP;
-      spore.x += (spore.drift + Math.sin(spore.phase) * 0.12) * STEP;
-      spore.y -= spore.speed * STEP;
+    for (const particle of particles) {
+      particle.phase += 0.015 * STEP;
+      particle.x += (particle.drift + Math.sin(particle.phase) * 0.12) * STEP;
+      particle.y -= particle.speed * STEP;
 
-      if (spore.y < -10) resetSpore(spore);
-      if (spore.x < -10) spore.x = width + 10;
-      if (spore.x > width + 10) spore.x = -10;
+      if (particle.y < -10) resetParticle(particle);
+      if (particle.x < -10) particle.x = width + 10;
+      if (particle.x > width + 10) particle.x = -10;
     }
 
     render(true);
