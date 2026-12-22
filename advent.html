@@ -635,8 +635,8 @@ h1 {
 
 .big-frame {
   --tl-gap: 3px;
-  --pink-w: 3px; 
-  border: 1px solid #a200ff;
+  --pink-w: 2px;
+  border: 2px solid #a200ff;
   box-shadow:
     0 0 4px #a200ff,
     inset 0 0 14px #a200ff14;
@@ -653,26 +653,26 @@ h1 {
 }
 
 .big-frame::before {
-  inset: calc(-1px - var(--tl-gap) - var(--pink-w));
-  border: var(--pink-w) solid #ff00aa;
+  inset: calc(-2px - var(--tl-gap) - var(--pink-w));
+  border: var(--pink-w) solid #05bdfa;
   border-radius: calc(24px + var(--tl-gap) + var(--pink-w));
-  box-shadow:
-    0 0 3px #ff00aa,
-    0 0 12px 1px rgba(255, 0, 170, .5),
-    0 0 28px 2px rgba(255, 0, 170, .28),
-    inset 0 0 18px rgba(255, 0, 170, .15);
-  animation: tlPulseA 3.4s ease-in-out var(--sync-34, 0s) infinite alternate;
-}
-
-.big-frame::after {
-  inset: calc(-2px - 2 * var(--tl-gap) - var(--pink-w));
-  border: 1px solid #05bdfa;
-  border-radius: calc(25px + 2 * var(--tl-gap) + var(--pink-w));
   box-shadow:
     0 0 3px #05bdfa,
     0 0 12px 1px rgba(5, 189, 250, .5),
     0 0 28px 2px rgba(5, 189, 250, .28),
-    inset 0 0 18px rgba(5, 189, 250, .16);
+    inset 0 0 18px rgba(5, 189, 250, .15);
+  animation: tlPulseA 3.4s ease-in-out var(--sync-34, 0s) infinite alternate;
+}
+
+.big-frame::after {
+  inset: calc(-3px - 2 * var(--tl-gap) - var(--pink-w));
+  border: 1px solid #ff00aa;
+  border-radius: calc(25px + 2 * var(--tl-gap) + var(--pink-w));
+  box-shadow:
+    0 0 3px #ff00aa,
+    0 0 12px 1px rgba(255, 0, 170, .5),
+    0 0 28px 2px rgba(255, 0, 170, .28),
+    inset 0 0 18px rgba(255, 0, 170, .16);
   animation: tlPulseB 3.4s ease-in-out var(--sync-34, 0s) infinite alternate;
 }
 
@@ -711,15 +711,15 @@ h1 {
 .hero-banner {
   --bl-gap: var(--tl-gap, 3px);
   --bl-pink: var(--pink-w, 3px);
-  --bl-h: calc(2px + 2 * var(--bl-gap) + var(--bl-pink));
+  --bl-h: calc(4px + 2 * var(--bl-gap) + var(--bl-pink));
   border-bottom: var(--bl-h) solid transparent;
   background:
     linear-gradient(to bottom,
-      #05bdfa 0 1px,
-      transparent 1px calc(1px + var(--bl-gap)),
-      #ff00aa calc(1px + var(--bl-gap)) calc(1px + var(--bl-gap) + var(--bl-pink)),
-      transparent calc(1px + var(--bl-gap) + var(--bl-pink)) calc(1px + 2 * var(--bl-gap) + var(--bl-pink)),
-      #a200ff calc(1px + 2 * var(--bl-gap) + var(--bl-pink)) var(--bl-h))
+      #ff00aa 0 2px,
+      transparent 2px calc(2px + var(--bl-gap)),
+      #05bdfa calc(2px + var(--bl-gap)) calc(2px + var(--bl-gap) + var(--bl-pink)),
+      transparent calc(2px + var(--bl-gap) + var(--bl-pink)) calc(2px + 2 * var(--bl-gap) + var(--bl-pink)),
+      #a200ff calc(2px + 2 * var(--bl-gap) + var(--bl-pink)) var(--bl-h))
     bottom / 100% var(--bl-h) no-repeat;
   background-origin: border-box;
   background-clip: border-box;
@@ -929,7 +929,7 @@ h1 {
 
 .big-frame { --blue-w: 2px; }
 .big-frame::after {
-  inset: calc(-1px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
+  inset: calc(-2px - var(--blue-w) - 2 * var(--tl-gap) - var(--pink-w));
   border-width: var(--blue-w);
   border-radius: calc(24px + var(--blue-w) + 2 * var(--tl-gap) + var(--pink-w));
 }
