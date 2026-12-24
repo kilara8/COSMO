@@ -3275,7 +3275,8 @@ document.addEventListener('click', (event) => {
 </script>
 <script>
 (() => {
-  const currentUrl = window.location.href.split(/[?#]/)[0];
+  const SHARE_VER = "3";
+  const currentUrl = window.location.href.split(/[?#]/)[0] + "?v=" + SHARE_VER;
   const shareText = "✨きららの日記💫 KILARA no ZONE\n🪐思いついたことを、思いついた時に書いています🌎";
   const shareX = document.getElementById("site-share-x");
   const shareLine = document.getElementById("site-share-line");
