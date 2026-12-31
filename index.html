@@ -2484,5 +2484,116 @@ window.addEventListener("DOMContentLoaded", () => {
   p.style.setProperty("--n", n);
 })();
 </script>
+
+<div id="ny27" aria-hidden="true">
+<style>
+#ny27{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;font-family:"Hiragino Maru Gothic ProN",sans-serif}
+#ny27 canvas,#ny27 .sh{position:absolute;left:0;top:0}
+#ny27 canvas{width:100%;height:100%}
+#ny27 .kd{position:absolute;left:50%;top:0;width:150px;margin-left:-75px;transform:translateY(-200px);transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .8s}
+#ny27 .kd.in{transform:none}
+#ny27 .cord{width:3px;height:26px;margin:auto;background:#ffd84a}
+#ny27 .ball{position:relative;height:130px;z-index:2}
+#ny27 .half{position:absolute;top:0;width:65px;height:130px;margin-left:10px;border:3px solid #ffd84a;box-sizing:border-box;background:radial-gradient(circle at 50% 30%,#ff8a9d,#e3002b 60%,#9c001d);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+#ny27 .l{left:0;border-radius:65px 0 0 65px;transform-origin:100% 0}
+#ny27 .r{left:65px;border-radius:0 65px 65px 0;transform-origin:0 0}
+#ny27 .open .l{transform:rotate(55deg)}
+#ny27 .open .r{transform:rotate(-55deg)}
+#ny27 .flag{position:absolute;left:17px;top:40px;width:116px;height:240px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fffdf2;color:#c60024;border-block:7px solid #ffd84a;transform:scaleY(0);transform-origin:top;transition:transform .5s .2s cubic-bezier(.3,1.5,.5,1)}
+#ny27 .flag b{writing-mode:vertical-rl;white-space:nowrap;font:900 48px/1 "Hiragino Mincho ProN","Yu Mincho",serif;opacity:0}
+#ny27 .open .flag{transform:none}
+#ny27 .open .flag b{animation:ny27don .45s .65s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes ny27don{from{opacity:0;transform:scale(3)}to{opacity:1;transform:scale(1)}}
+#ny27 .pan{position:absolute;left:0;right:0;top:345px;text-align:center;font-size:clamp(48px,14vw,100px);font-weight:900;color:#fff;text-shadow:0 0 6px #ff00aa,0 0 20px #ff00aa,4px 4px 0 #05bdfa;opacity:0}
+#ny27 .pan.go{animation:ny27pan 1.8s forwards}
+@keyframes ny27pan{0%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1.15) rotate(-6deg)}75%{opacity:1;transform:rotate(-6deg)}100%{opacity:0;transform:scale(1.3)}}
+#ny27 .sh{width:96px;transition:opacity 1s}
+#ny27 .sh svg{display:block;width:100%;overflow:visible}
+#ny27 .leg{animation:ny27leg .4s infinite alternate ease-in-out;transform-box:fill-box;transform-origin:top}
+#ny27 .leg.b{animation-delay:-.4s}
+@keyframes ny27leg{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+</style>
+<canvas></canvas>
+<div class="kd"><div class="cord"></div><div class="ball"><div class="flag"><b>謹賀新年</b></div><div class="half l"></div><div class="half r"></div></div></div>
+<div class="pan">パァ〜ん</div>
+<script>
+(() => {
+  const root = document.getElementById("ny27"), cv = root.querySelector("canvas"), g = cv.getContext("2d");
+  const kd = root.querySelector(".kd"), rnd = (a, b) => a + Math.random() * (b - a);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, bits = [], sheep = [], start = 0, last = 0;
+  const size = () => { W = root.clientWidth; H = root.clientHeight; cv.width = W; cv.height = H; };
+  size(); addEventListener("resize", size);
+
+  const art = `<svg viewBox="0 0 100 84">
+<g stroke="#2f2624" stroke-width="9" stroke-linecap="round"><path class="leg" d="M36 66v11"/><path class="leg b" d="M64 66v11"/></g>
+<g fill="#fffaf0" stroke="#d9c7b4" stroke-width="4"><circle cx="50" cy="12" r="11"/><circle cx="69" cy="19" r="12"/><circle cx="78" cy="37" r="12"/><circle cx="73" cy="56" r="12"/><circle cx="59" cy="65" r="12"/><circle cx="41" cy="65" r="12"/><circle cx="27" cy="56" r="12"/><circle cx="22" cy="37" r="12"/><circle cx="31" cy="19" r="12"/></g>
+<circle cx="50" cy="40" r="30" fill="#fffaf0"/>
+<g stroke="#2f2624" stroke-width="7" stroke-linecap="round"><path class="leg b" d="M17 52l-9 5"/><path class="leg" d="M83 52l9 5"/></g>
+<ellipse cx="50" cy="43" rx="21" ry="18" fill="#2f2624"/>
+<path d="M32 25C22 12 4 18 7 33c2 11 18 11 18 1 0-7-9-7-9-1" fill="none" stroke="#c99a5b" stroke-width="6" stroke-linecap="round"/>
+<path d="M68 25C78 12 96 18 93 33c-2 11-18 11-18 1 0-7 9-7 9-1" fill="none" stroke="#c99a5b" stroke-width="6" stroke-linecap="round"/>
+<g fill="#fffaf0"><circle cx="41" cy="25" r="8"/><circle cx="51" cy="22" r="9"/><circle cx="60" cy="26" r="7"/></g>
+<g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M36 41h10M54 41h10"/><path d="M37 41q4 5 8 0M55 41q4 5 8 0"/><path d="M47 50q3 2 6 0"/></g>
+<g fill="#ff8fa0" opacity=".7"><ellipse cx="35" cy="49" rx="4.5" ry="3"/><ellipse cx="65" cy="49" rx="4.5" ry="3"/></g>
+<g transform="translate(50 14) rotate(-16)"><ellipse rx="22" ry="6.5" fill="none" stroke="#9c001d" stroke-width="3.5"/><circle r="12" fill="#e3002b" stroke="#9c001d" stroke-width="1.5"/><g fill="#ff8a9d"><circle cx="-4" cy="-5" r="2.2"/><circle cx="4" cy="-6" r="1.4"/><circle cx="6" cy="-1" r="1.6"/></g><path d="M-22 0A22 6.5 0 0 0 22 0" fill="none" stroke="#ff2a48" stroke-width="3.5" stroke-linecap="round"/></g></svg>`;
+
+  function burst(x, y) {
+    const colors = ["#ff00aa", "#05bdfa", "#ffe14d", "#a200ff", "#4dff88", "#ff6f00", "#fff"];
+    for (let i = 0; i < (calm ? 60 : 320); i++) {
+      const a = rnd(0, Math.PI * 2), v = rnd(60, 620);
+      bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 150, s: rnd(4, 11), c: colors[i % 7], star: i % 3 === 0, p: rnd(0, 6), life: rnd(2.5, 5.5) });
+    }
+    const n = W < 600 ? 5 : 8;
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement("div");
+      el.className = "sh"; el.innerHTML = art; root.appendChild(el);
+      sheep.push({ el, x: x - 48, y, vx: rnd(-220, 220), vy: rnd(-420, -100), floor: rnd(H * .55, H - 90), k: rnd(.75, 1.15), dir: 1, landed: false, turn: 0 });
+    }
+  }
+
+  function frame(t) {
+    const dt = Math.min((t - last) / 1000, .033), age = (t - start) / 1000;
+    last = t;
+    g.clearRect(0, 0, W, H);
+    bits = bits.filter(b => (b.life -= dt) > 0);
+    for (const b of bits) {
+      b.vx *= .97; b.vy = b.vy * .97 + 260 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.p += dt * 9;
+      g.globalAlpha = Math.min(1, b.life); g.fillStyle = b.c;
+      const s = b.s * (.35 + .65 * Math.abs(Math.sin(b.p)));
+      if (b.star) {
+        g.beginPath(); g.moveTo(b.x, b.y - s * 1.6);
+        for (const [dx, dy] of [[1.6, 0], [0, 1.6], [-1.6, 0], [0, -1.6]]) g.quadraticCurveTo(b.x, b.y, b.x + dx * s, b.y + dy * s);
+        g.fill();
+      } else g.fillRect(b.x, b.y, s, b.s * .6);
+    }
+    for (const m of sheep) {
+      if (!m.landed) {
+        m.vy += 700 * dt;
+        if (m.vy > 0 && m.y >= m.floor) { m.landed = true; m.y = m.floor; m.vx = (Math.random() < .5 ? -1 : 1) * rnd(40, 90); m.vy = 0; m.turn = rnd(1, 4); }
+      } else if (age < 22) {
+        if ((m.turn -= dt) < 0) { m.turn = rnd(1.5, 4); m.vx = (Math.random() < .5 ? -1 : 1) * rnd(40, 90); m.vy = rnd(-25, 25); }
+        if (m.y < H * .5 || m.y > H - 85) { m.vy = m.y < H * .5 ? 25 : -25; m.y = Math.max(H * .5, Math.min(m.y, H - 85)); }
+      } else { m.vx = m.dir * 160; m.vy = 0; if (age > 26) m.el.style.opacity = 0; }   // 帰る時間
+      m.x += m.vx * dt; m.y += m.vy * dt;
+      if (age < 22 && ((m.x < 0 && m.vx < 0) || (m.x > W - 96 && m.vx > 0))) m.vx *= -1;
+      if (m.vx) m.dir = Math.sign(m.vx);
+      const hop = m.landed ? Math.abs(Math.sin(t / 130 + m.k * 9)) * 5 : 0;
+      m.el.style.transform = `translate(${m.x}px,${m.y - hop}px) scale(${m.dir * m.k},${m.k})`;
+    }
+    if (age < 27) requestAnimationFrame(frame); else root.remove();
+  }
+
+  setTimeout(() => kd.classList.add("in"), 100);
+  setTimeout(() => {
+    size();
+    kd.classList.add("open"); root.querySelector(".pan").classList.add("go");
+    burst(W / 2, 90);
+    start = last = performance.now(); requestAnimationFrame(frame);
+  }, 1200);
+  setTimeout(() => { kd.style.opacity = 0; }, 7000);
+})();
+</script>
+</div>
 </body>
 </html>
